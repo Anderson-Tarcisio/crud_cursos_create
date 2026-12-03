@@ -24,7 +24,7 @@ function createcursoRepository(novocurso) {
         nivel, 
         modalidade],
       (error) => {
-        if (err) {
+        if (error) {
           reject(error); 
 
         } else {
@@ -47,7 +47,57 @@ function readcursoRepository() {
   });
 }
 
+function deletecursoRepository(id) {
+    
+    return new Promise((resolve, reject) => {
+        db.run(
+          "DELETE FROM curso WHERE id = ?", 
+           [id],
+            (error) => {
+               if (error) {
+                  reject(error);
+               } else {
+                   
+                   resolve({
+                     message: "curso excluido com sucesso!"
+                    });
+                }
+            }
+        );
+    });
+}
+
+function updateCursoRepository(id, cursoAlterado) {
+    return new Promise((resolve, reject) => {
+        const {
+            nome,
+            area,
+            nivel,
+            modalidade
+        } = cursoAlterado;
+
+        db.run(
+            `UPDATE curso
+            SET nome = ?,
+                area = ?,
+                nivel = ?,
+                modalidade = ?
+            WHERE id = ?`,
+            [nome, area, nivel, modalidade, id],
+            (error) => {
+                if (error) {
+                    reject(error);
+                } else {
+                    resolve(cursoAlterado);
+                }
+            }
+        );
+    });
+}
+
 export default {
   createcursoRepository,
   readcursoRepository,
+  deletecursoRepository,
+  updateCursoRepository
 };
