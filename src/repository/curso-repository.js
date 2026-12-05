@@ -67,8 +67,37 @@ function deletecursoRepository(id) {
     });
 }
 
+function updateCursoRepository(id, cursoAlterado) {
+    return new Promise((resolve, reject) => {
+        const {
+            nome,
+            area,
+            nivel,
+            modalidade
+        } = cursoAlterado;
+
+        db.run(
+            `UPDATE curso
+            SET nome = ?,
+                area = ?,
+                nivel = ?,
+                modalidade = ?
+            WHERE id = ?`,
+            [nome, area, nivel, modalidade, id],
+            (error) => {
+                if (error) {
+                    reject(error);
+                } else {
+                    resolve(cursoAlterado);
+                }
+            }
+        );
+    });
+}
+
 export default {
   createcursoRepository,
   readcursoRepository,
-  deletecursoRepository
+  deletecursoRepository,
+  updateCursoRepository
 };
